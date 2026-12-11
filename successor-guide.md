@@ -17,7 +17,7 @@ the whole thing is **vanilla HTML/CSS/JS**. no framework, no packages. you push 
 The site is split across ~10 repos (at the time of writing this) working together:
 
 ### This repo (`gamebackup.github.io`)
-Contains the **shell** — the HTML homepage, CSS, service worker, manifest, and images. think of it as a storefront. it also contains `proxy/`, an optional pass-through server that can re-serve the same game files from a hostname you control (see section 6). nothing depends on it — the site behaves exactly as before while `X3E_PROXY_ORIGIN` is empty.
+Contains the **shell** — the HTML homepage, CSS, service worker, and images. think of it as a storefront. it also contains `proxy/`, an optional pass-through server that can re-serve the same game files from a hostname you control (see section 6). nothing depends on it — the site behaves exactly as before while `X3E_PROXY_ORIGIN` is empty.
 
 ### The game repos
 Games are organized into **category repos**, each deployed as a GitHub Pages project site at `https://gamebackup.github.io/<repo-name>/`. Each repo contains many games as subdirectories.
@@ -77,9 +77,6 @@ Custom error page, nothing else to say
 
 ### `finalproduct-v2.html`
 **THIS ONE IS IMPORTANT!!!** This is the one that you send to people. it fetches the index.html, compares versions with gamebackup.github.io (to make sure its up to date), and everything else. this is how x3e avoids being blocked. IF YOU DONT UPDATE THE VERSION TAG IN THE META (line 9 of index.html) THIS WILL NOT UPDATE
-
-### `dedications.html`
-exactly what it says on the tin. currently not attached to the main site, just a file floating in space
 
 ### `proxy/` (optional)
 a small pass-through server you can deploy to a hostname you control, so the games keep loading even when the gamebackup *and* jsDelivr domains are blocked. see section 6.

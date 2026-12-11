@@ -141,10 +141,11 @@
         ctx.restore();
       };
       for (var i = 0; i < 120; i++) { var p = new Particle(); p.life = Math.random(); particles.push(p); }
+      var particlesRAF = null;
       function animate() {
         ctx.clearRect(0, 0, W, H);
         for (var i = 0; i < particles.length; i++) { particles[i].update(); particles[i].draw(); }
-        requestAnimationFrame(animate);
+        particlesRAF = requestAnimationFrame(animate);
       }
       animate();
 

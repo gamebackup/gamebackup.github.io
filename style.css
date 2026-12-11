@@ -72,24 +72,6 @@ nav a:hover::after {
     left: 120%;
 }
 
-/* ========== GAME COUNT BADGE ========== */
-.game-count {
-    background: rgba(230, 21, 135, .2);
-    backdrop-filter: blur(4px);
-    padding: 5px 14px;
-    border-radius: 60px;
-    font-size: .85rem;
-    font-weight: 600;
-    font-family: 'Space Grotesk', monospace;
-    border: 1px solid rgba(230, 21, 135, .5);
-    box-shadow: 0 0 6px rgba(230, 21, 135, .3);
-    flex-shrink: 0;
-    white-space: nowrap;
-    margin-left: auto;
-    margin-right: auto;
-    transform: translateX(175px);
-}
-
 /* ========== HERO SECTION ========== */
 .hero {
     background-image: linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .05)), url("https://cdn.jsdelivr.net/gh/gamebackup/gamebackup.github.io@main/images/darken_tree_hd.png");
@@ -306,14 +288,6 @@ nav a:hover::after {
     left: 10px;
     color: #e61587;
     pointer-events: none;
-}
-
-.header-right {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    flex-shrink: 0;
-    justify-content: flex-end;
 }
 
 /* ========== GLITCH TITLE ========== */
@@ -743,39 +717,6 @@ nav a:hover::after {
 
 .cloak-card-name { font-size: 0.78rem; font-weight: 600; line-height: 1.2; }
 .cloak-card-url  { font-size: 0.6rem; opacity: 0.45; font-family: monospace; margin-top: 1px; }
-
-.settings-footer {
-    position: relative;
-    z-index: 1;
-    flex-shrink: 0;
-    padding: 14px 28px;
-    border-top: 1px solid rgba(230, 21, 135, 0.12);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(0, 0, 0, 0.2);
-}
-
-.settings-footer-text {
-    font-family: 'Space Grotesk', monospace;
-    font-size: 0.6rem;
-    color: rgba(255, 255, 255, 0.2);
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-}
-
-.settings-footer-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: #e61587;
-    box-shadow: 0 0 8px rgba(230, 21, 135, 0.8);
-    animation: pulseDot 2s ease-in-out infinite;
-}
-
-@keyframes pulseDot {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50%       { opacity: 0.4; transform: scale(0.7); }
-}
 
 /* ========== OFFLINE ACTION BUTTON (inside settings) ========== */
 .offline-action-btn {
@@ -1304,12 +1245,6 @@ html.halloween nav a:hover {
     box-shadow: 0 0 15px rgba(255, 140, 26, .4);
 }
 
-html.halloween .game-count {
-    background: rgba(255, 140, 26, .2);
-    border-color: rgba(255, 140, 26, .5);
-    box-shadow: 0 0 6px rgba(255, 140, 26, .3);
-}
-
 html.halloween .hero {
     background-image: linear-gradient(rgba(60, 15, 5, .45), rgba(20, 5, 30, .7)),
                       url("https://cdn.jsdelivr.net/gh/gamebackup/gamebackup.github.io@main/images/darken_tree_hd.png");
@@ -1416,8 +1351,6 @@ html.halloween .cloak-card.active {
     box-shadow: 0 0 0 1px rgba(255, 140, 26, .3), 0 4px 20px rgba(255, 120, 20, .2);
 }
 html.halloween .cloak-card.active::after { color: #ff8c1a; background: rgba(255, 140, 26, .2); }
-html.halloween .settings-footer { border-top-color: rgba(255, 140, 26, .15); }
-html.halloween .settings-footer-dot { background: #ff8c1a; box-shadow: 0 0 8px rgba(255, 140, 26, .8); }
 html.halloween .offline-action-btn {
     background: rgba(94, 38, 6, .35);
     border-color: rgba(255, 140, 26, .4);
