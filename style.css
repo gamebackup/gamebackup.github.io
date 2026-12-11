@@ -402,56 +402,6 @@ nav a:hover::after {
     opacity: .4;
 }
 
-/* ========== PRELOADER ========== */
-#preloader {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: #000;
-    z-index: 999999;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: opacity 1s ease;
-}
-
-#load {
-    position: absolute;
-    width: 600px;
-    height: 36px;
-    left: 50%; top: 50%;
-    margin-left: -300px;
-    margin-top: -18px;
-    overflow: visible;
-    user-select: none;
-    cursor: default;
-}
-
-#load div {
-    position: absolute;
-    width: 30px; height: 46px;
-    opacity: 0;
-    font-family: Helvetica, Arial, sans-serif;
-    font-weight: bold;
-    animation: move 3.25s linear infinite;
-    transform: rotate(180deg);
-    color: #f0e;
-}
-
-#load div:nth-child(2) { animation-delay: .2s; }
-#load div:nth-child(3) { animation-delay: .4s; }
-#load div:nth-child(4) { animation-delay: .6s; }
-#load div:nth-child(5) { animation-delay: .8s; }
-#load div:nth-child(6) { animation-delay: 1s; }
-#load div:nth-child(7) { animation-delay: 1.2s; }
-
-@keyframes move {
-    0%   { left: 0; opacity: 0; }
-    35%  { left: 41%; transform: rotate(0deg); opacity: 1; }
-    65%  { left: 59%; transform: rotate(0deg); opacity: 1; }
-    100% { left: 100%; transform: rotate(-180deg); opacity: 0; }
-}
-
 /* ========== SETTINGS MODAL ========== */
 #settings-modal {
     display: none;
@@ -1154,7 +1104,6 @@ nav a:hover::after {
 }
 
 /* ========== CHANGELOG ========== */
-.changelog-date { color: #e61587; }
 
 /* ========== PUMPKIN THEME TOGGLE ========== */
 .pumpkin-btn {
@@ -1287,8 +1236,6 @@ html.halloween .glitch-title::after {
     -webkit-background-clip: text;
 }
 
-html.halloween #load div { color: #ff8c1a; }
-
 /* Game overlay back button (its colours are !important in the base rule) */
 html.halloween .back-btn {
     background-color: rgba(94, 38, 6, .4) !important;
@@ -1310,7 +1257,6 @@ html.halloween .retire-banner {
 html.halloween .retire-banner a,
 html.halloween .countdown-title,
 html.halloween .countdown-title a,
-html.halloween .changelog-date { color: #ff8c1a; }
 
 html.halloween .countdown-section { border-bottom-color: rgba(255, 140, 26, .25); }
 html.halloween .countdown-num { text-shadow: 0 0 10px #ff8c1a; }
@@ -1415,3 +1361,148 @@ html.halloween .dmca-footer a { color: #b455ff; }
 
 
 
+
+/* ========== LAYOUT (moved out of the markup) ========== */
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-left: auto;
+}
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-spacer { height: 10px; }
+
+.site-footer {
+    text-align: center;
+    padding: 5px;
+    font-size: 14px;
+    color: #888;
+}
+
+.dmca-footer {
+    text-align: center;
+    font-size: 10px;
+    color: #666;
+}
+
+.dmca-footer a { color: #d200ff; }
+
+/* ========== GAME OVERLAY ========== */
+#game-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #111;
+    z-index: 99999;
+}
+
+#game-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background-color: black;
+}
+
+/* ========== SETTINGS BLOCKS ========== */
+.setting-block { margin-top: 24px; }
+
+.setting-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.setting-row-tight { margin-top: 14px; }
+
+.setting-hint {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.setting-note {
+    margin-top: 8px;
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.danger-btn {
+    background: rgba(200, 40, 40, 0.2);
+    border-color: rgba(200, 40, 40, 0.4);
+}
+
+.danger-btn-tight { margin-top: 8px; }
+
+.volume-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.volume-icon {
+    font-size: 1.2rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.volume-slider {
+    flex: 1;
+    max-width: 300px;
+    height: 4px;
+    cursor: pointer;
+    accent-color: #d200ff;
+}
+
+.volume-label {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+    min-width: 36px;
+}
+
+.danger-zone {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.danger-label { color: #e74c3c; }
+
+/* ========== OFFLINE PICKER VIEWS ========== */
+#picker-view {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+}
+
+#progress-view {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+}

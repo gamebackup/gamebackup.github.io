@@ -6,7 +6,7 @@ so youre the one taking over (or group of you). ive been running this thing sinc
 
 ## 1. x3e explained
 
-x3e is a static HTML/CSS/JS website that hosts **~370 playable games** (at the time of making this) for free, designed to work on school chromebooks and bypass web filters (think securly, fortiguard, etc). it lives at **https://gamebackup.github.io/** and is served via **GitHub Pages**. important disctinction: x3e is both served through https://gamebackup.github.io. but the main method of access (and better method) is through the local file named finalproduct-v2.html. give that to people, not the https://gamebackup.github.io link.
+x3e is a static HTML/CSS/JS website that hosts **452 playable games** (at the time of making this) for free, designed to work on school chromebooks and bypass web filters (think securly, fortiguard, etc). it lives at **https://gamebackup.github.io/** and is served via **GitHub Pages**. important disctinction: x3e is both served through https://gamebackup.github.io. but the main method of access (and better method) is through the local file named finalproduct-v2.html. give that to people, not the https://gamebackup.github.io link.
 
 the whole thing is **vanilla HTML/CSS/JS**. no framework, no packages. you push to `main`, it deploys. that's it.
 
@@ -48,9 +48,16 @@ GitHub Pages deploys each repo's `main` branch to `https://gamebackup.github.io/
 ## 3. x3e file by file breakdown
 
 ### `index.html` (buncha lines of code). thats where the site is built
+
+The JavaScript lives in `js/main.js` (everything) and `js/early.js` (the tab cloak bit that
+has to run before the page paints). `index.html` is just markup and the game list.
+
+**the game URLs are full `https://gamebackup.github.io/<repo>/...` on purpose. do not
+shorten them to relative paths.** each game is a GitHub Pages *project* site in another
+repo, and the main way people open x3e is the local `finalproduct-v2.html` file, where a
+relative path would point at their own desktop instead of the game.
 The HTML includes:
 - **tab cloaking** — switches tab title/favicon to look like Google, YouTube, Canvas, etc.
-- **preloader** — "L O A D I N G" animation on load
 - **game grid** — buttons organized by genre, each calling `playGame(url)`
 - **particle canvas** — animated pink/cyan background
 - **search** — filters game buttons by name (Ctrl+F triggers it)
@@ -58,7 +65,7 @@ The HTML includes:
 - **game overlay** — fullscreen iframe for playing
 - **volume control** — slider that adjusts audio/video in the iframe
 - **update notification** — fetches raw GitHub index.html every 10 minutes, compares version meta tag (the meta tag is near the top of the index.html code)
-- **settings modal** — tab cloaking picker, offline game preloader, volume, changelog, danger zone stuff
+- **settings modal** — tab cloaking picker, offline game preloader, volume, danger zone stuff
 - **mirror failover** — probes the real origin plus several CDN mirrors at once and loads from whichever answers first (see section 6)
 - **offline play system** — lets users select up to 5 games at a time to cache via the service worker. it resolves through the same failover as playGame, so a filtered game can still be preloaded
 - **optional proxy** — can serve everything from your own hostname (see section 6)
@@ -160,13 +167,13 @@ The service worker (`sw.js`) enables two things:
 2. **Offline game preloading** — users can select up to 5 games from the settings menu. The site opens each game in a hidden iframe; the service worker caches all assets during a "preload session."
 
 If the service worker breaks:
-- Check that it's being registered correctly (around line 1771 of index.html)
-- Bump the `CACHE_NAME` in sw.js (currently `x3e-offline-v4`) to force a fresh cache for everyone
+- Check that it's being registered correctly (in `js/main.js`, search for `serviceWorker.register`)
+- Bump the `CACHE_NAME` in sw.js (currently `x3e-offline-v5`) to force a fresh cache for everyone
 - The `CLEAR_GAME` message handler has a security check — it only clears URLs under `gamebackup.github.io/`, the configured proxy origin, or a known mirror host
 
 The preloader also records *where* each game's files came from, in `x3e-cachedBases`,
 because a filtered game gets cached under a mirror rather than its own URL. the offline
-badge, the "already cached" marker and "Unload Loaded Games" all key off that, so if
+badge, the "already cached" marker and "Remove Cached Games" all key off that, so if
 the badge ever lies, that map is what to look at.
 
 ### Mirror Failover
@@ -349,7 +356,7 @@ just search for the constant name. at the time of writing:
 | `MAX_SELECT` | 1398 | index.html | 5 | Max games for offline preload |
 | `CACHE_WAIT_MS` | 1399 | index.html | 12000 | Wait time after iframe loads |
 | `CACHE_MAX_MS` | 1400 | index.html | 25000 | Hard timeout for caching |
-| `CACHE_NAME` | 1 | sw.js | `x3e-offline-v4` | Bump to force a fresh cache for everyone |
+| `CACHE_NAME` | 1 | sw.js | `x3e-offline-v5` | Bump to force a fresh cache for everyone |
 | `X3E_PROXY_ORIGIN` | 6 | sw.js | `''` | Must match index.html, otherwise offline caching ignores the proxy |
 | `X3E_MIRROR_HOSTS` | 18 | sw.js | 9 hosts | Mirror hosts the SW may serve from cache. **must match `X3E_MIRRORS`** |
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'x3e-offline-v5';
+const CACHE_NAME = 'x3e-offline-v6';
 let preloadSession = false;
 
 // Keep this in sync with X3E_PROXY_ORIGIN in index.html, otherwise offline
