@@ -8,17 +8,10 @@
           .then(response => response.text())
           .then(html => {
                 document.documentElement.innerHTML = html;
-                // This file is opened from anywhere, so point relative stylesheets
-                // back at the site before the browser tries to fetch them.
-                document.documentElement.querySelectorAll('link[rel="stylesheet"][href]').forEach(link => {
-                    link.href = new URL(link.getAttribute('href'), 'https://gamebackup.github.io/').href;
-                });
                 document.documentElement.querySelectorAll('script').forEach(oldScript => {
                     const newScript = document.createElement('script');
                     if (oldScript.src) {
-                        // Script paths are relative to the site, and this file is opened
-                        // from anywhere, so resolve them against the real origin first.
-                        newScript.src = new URL(oldScript.src, 'https://gamebackup.github.io/').href;
+                        newScript.src = oldScript.src;
                     } else {
                         newScript.textContent = oldScript.textContent;
                     }
